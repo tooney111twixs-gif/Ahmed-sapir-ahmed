@@ -3,137 +3,206 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام إدارة الطلاب الذكي</title>
-    <!-- تضمين مكتبة Tailwind CSS للتصميم السريع -->
-    <script src="https://jsdelivr.net"></script>
+    <title>نظام إدارة الطلاب المتكامل</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f9; text-align: right; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .login-card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 400px; margin: 80px auto; }
+        h2 { text-align: center; color: #333; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select, button { padding: 10px; width: 100%; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box; }
+        button { background: #007bff; color: white; border: none; cursor: pointer; font-size: 16px; }
+        button:hover { background: #0056b3; }
+        .error-msg { color: #dc3545; font-size: 14px; text-align: center; margin-top: 10px; display: none; }
+        .dashboard-container { display: none; }
+        .role-section { display: none; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-top: 20px; }
+        .header-bar { background: #333; color: white; padding: 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+        .logout-btn { background: #dc3545; width: auto; padding: 5px 15px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: right; }
+        th { background: #f2f2f2; }
+        .stat-box { background: #e2e3e5; padding: 20px; border-radius: 5px; min-width: 120px; text-align: center; flex: 1; }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col">
+<body>
 
-    <!-- شريط التنقل العلوي لمحاكاة تسجيل دخول الأدوار المختلفة -->
-    <header class="bg-indigo-900 text-white p-4 shadow-md flex justify-between items-center">
-        <h1 class="text-xl font-bold">🎓 نظام تسجيل الطلاب</h1>
-        <div class="flex gap-2">
-            <button onclick="switchRole('admin')" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm font-semibold cursor-pointer">🔑 المدير</button>
-            <button onclick="switchRole('registrar')" class="bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-sm font-semibold cursor-pointer">📝 المسجل</button>
-            <button onclick="switchRole('finance')" class="bg-amber-600 hover:bg-amber-700 px-3 py-1 rounded text-sm font-semibold cursor-pointer">💰 المالية</button>
-            <button onclick="switchRole('student')" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm font-semibold cursor-pointer">👨‍🎓 الطالب</button>
-        </div>
-    </header>
-
-    <!-- المحتوى الرئيسي المتغير حسب الدور -->
-    <main class="flex-1 p-6 max-w-7xl mx-auto w-full">
-
-        <!-- ================= 1. لوحة تحكم المدير ================= -->
-        <section id="role-admin" class="role-section hidden">
-            <div class="border-l-4 border-red-600 bg-white p-6 rounded-lg shadow-sm mb-6">
-                <h2 class="text-2xl font-bold text-red-600 mb-2">🛡️ لوحة تحكم المدير العام</h2>
-                <p class="text-gray-600 text-sm">صلاحيات كاملة: الإشراف على التقارير، تعيين الموظفين، وإصدار القرارات الاستراتيجية.</p>
+    <div class="container">
+        
+        <!-- 1. واجهة تسجيل الدخول -->
+        <div id="login-view" class="login-card">
+            <h2>تسجيل الدخول للنظام</h2>
+            <div class="form-group">
+                <label>اسم المستخدم:</label>
+                <input type="text" id="username" placeholder="أدخل اسم المستخدم">
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
-                    <h3 class="text-gray-500 font-medium">إجمالي الطلاب المسجلين</h3>
-                    <p class="text-4xl font-extrabold text-indigo-900 mt-2">1,240</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
-                    <h3 class="text-gray-500 font-medium">إجمالي الإيرادات المالية</h3>
-                    <p class="text-4xl font-extrabold text-emerald-600 mt-2">450,000 $</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
-                    <h3 class="text-gray-500 font-medium">طلبات التسجيل المعلقة</h3>
-                    <p class="text-4xl font-extrabold text-amber-500 mt-2">18</p>
-                </div>
+            <div class="form-group">
+                <label>كلمة المرور:</label>
+                <input type="password" id="password" placeholder="أدخل كلمة المرور">
             </div>
-        </section>
-
-        <!-- ================= 2. لوحة تحكم المسجل ================= -->
-        <section id="role-registrar" class="role-section hidden">
-            <div class="border-l-4 border-green-600 bg-white p-6 rounded-lg shadow-sm mb-6">
-                <h2 class="text-2xl font-bold text-green-700 mb-2">📝 قسم القبول والتسجيل</h2>
-                <p class="text-gray-600 text-sm">صلاحيات المسجل: إضافة الطلاب، تعديل البيانات الأكاديمية، وإدارة الكشوفات.</p>
-            </div>
+            <button onclick="handleLogin()">دخول</button>
+            <div id="login-error" class="error-msg">خطأ في اسم المستخدم أو كلمة المرور!</div>
             
-            <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
-                <h3 class="text-lg font-bold mb-4">➕ إضافة طالب جديد بالنظام</h3>
-                <form class="grid grid-cols-1 md:grid-cols-3 gap-4" onsubmit="event.preventDefault(); alert('تم حفظ بيانات الطالب بنجاح في قاعدة البيانات الحيوية!');">
-                    <input type="text" placeholder="اسم الطالب كاملاً" class="border p-2 rounded w-full border-gray-300" required>
-                    <input type="text" placeholder="الرقم الجامعي / الهوية" class="border p-2 rounded w-full border-gray-300" required>
-                    <select class="border p-2 rounded w-full border-gray-300">
-                        <option>اختر / التخصص</option>
-                        <option>هندسة البرمجيات</option>
-                        <option>إدارة الأعمال</option>
-                        <option>علوم الحاسوب</option>
+            <div style="margin-top: 20px; background: #e9ecef; padding: 10px; border-radius: 4px; font-size: 13px; line-height: 1.6;">
+                <strong>بيانات الدخول للتجربة:</strong><br>
+                • مدير: admin / 123<br>
+                • مسجل: registrar / 123<br>
+                • مالية: finance / 123<br>
+                • طالب: student / 123
+            </div>
+        </div>
+
+        <!-- 2. واجهة لوحات التحكم المشتركة -->
+        <div id="dashboard-view" class="dashboard-container">
+            <div class="header-bar">
+                <span id="welcome-text">مرحباً بك</span>
+                <button onclick="handleLogout()" class="logout-btn">تسجيل خروج</button>
+            </div>
+
+            <!-- لوحة الطالب -->
+            <div id="student-section" class="role-section">
+                <h2>بوابة الطالب الأكاديمية</h2>
+                <div class="form-group">
+                    <label>اسمك الكامل:</label>
+                    <input type="text" id="app-name">
+                </div>
+                <div class="form-group">
+                    <label>التخصص المطلـوب:</label>
+                    <select id="app-major">
+                        <option value="هندسة برمجيات">هندسة برمجيات</option>
+                        <option value="إدارة أعمال">إدارة أعمال</option>
+                        <option value="نظم معلومات">نظم معلومات</option>
                     </select>
-                    <button type="submit" class="md:col-span-3 bg-green-600 text-white py-2 rounded font-bold hover:bg-green-700 transition cursor-pointer">تسجيل واعتماد الطالب</button>
-                </form>
-            </div>
-        </section>
-
-        <!-- ================= 3. لوحة تحكم المالية ================= -->
-        <section id="role-finance" class="role-section hidden">
-            <div class="border-l-4 border-amber-500 bg-white p-6 rounded-lg shadow-sm mb-6">
-                <h2 class="text-2xl font-bold text-amber-600 mb-2">💰 الشؤون المالية والحسابات</h2>
-                <p class="text-gray-600 text-sm">صلاحيات المحاسب: تحصيل الرسوم المدرسية، مراجعة سندات القبض، وفحص الموقف المالي.</p>
+                </div>
+                <button onclick="studentSubmit()" style="width: auto;">تحديث بيانات الطلب</button>
+                <hr>
+                <h3>حالة طلبك الحالية:</h3>
+                <p>الحالة الأكاديمية: <strong id="lbl-academic" style="color: #007bff;">قيد المراجعة</strong></p>
+                <p>الحالة الماليـة: <strong id="lbl-financial" style="color: #dc3545;">غير مدفوع</strong></p>
             </div>
 
-            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
-                <table class="w-full text-right border-collapse">
+            <!-- لوحة المسجل -->
+            <div id="registrar-section" class="role-section">
+                <h2>لوحة تحكم قسم القبول والتسجيل</h2>
+                <h3>طلبات الالتحاق المقدمة</h3>
+                <table>
                     <thead>
-                        <tr class="bg-gray-100 border-b border-gray-200">
-                            <th class="p-4">اسم الطالب</th>
-                            <th class="p-4">إجمالي الرسوم</th>
-                            <th class="p-4">المسدد</th>
-                            <th class="p-4">المتبقي</th>
-                            <th class="p-4">الحالة المادية</th>
-                            <th class="p-4">إجراء</th>
+                        <tr>
+                            <th>الطالب</th>
+                            <th>التخصص</th>
+                            <th>الحالة الأكاديمية</th>
+                            <th>الإجراءات</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr class="border-b border-gray-100">
-                            <td class="p-4 font-medium">أحمد محمد علي</td>
-                            <td class="p-4">2000$</td>
-                            <td class="p-4 text-green-600">2000$</td>
-                            <td class="p-4">0$</td>
-                            <td class="p-4"><span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full font-bold">خالص السداد</span></td>
-                            <td class="p-4"><button class="text-gray-400 cursor-not-allowed text-sm" disabled>مدفوع</button></td>
-                        </tr>
-                        <tr class="border-b border-gray-100">
-                            <td class="p-4 font-medium">سارة عمر حسن</td>
-                            <td class="p-4">2000$</td>
-                            <td class="p-4 text-green-600">500$</td>
-                            <td class="p-4 text-red-600">1500$</td>
-                            <td class="p-4"><span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full font-bold">متعثر جزئياً</span></td>
-                            <td class="p-4"><button onclick="alert('فتح نافذة الدفع الإلكتروني والسند المالي')" class="text-indigo-600 hover:text-indigo-900 text-sm font-bold cursor-pointer">➕ تحصيل قسط</button></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="registrar-table"></tbody>
                 </table>
             </div>
-        </section>
 
-        <!-- ================= 4. لوحة تحكم الطلاب ================= -->
-        <section id="role-student" class="role-section hidden">
-            <div class="border-l-4 border-blue-600 bg-white p-6 rounded-lg shadow-sm mb-6">
-                <h2 class="text-2xl <span class="font-bold text-green-600"></span></p>
-                        <hr class="border-gray-200">
-                        <p class="text-green-700 font-bold bg-green-50 p-2 rounded text-center"> </p>
+            <!-- لوحة المالية -->
+            <div id="finance-section" class="role-section">
+                <h2>لوحة تحكم الدائرة المالية</h2>
+                <h3>إحصاءات تسديد الرسوم</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الطالب</th>
+                            <th>التخصص</th>
+                            <th>الحالة المالية</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="finance-table"></tbody>
+                </table>
+            </div>
+
+            <!-- لوحة المدير -->
+            <div id="admin-section" class="role-section">
+                <h2>شاشة المدير العام للنظام</h2>
+                <p>تقرير إحصائي فوري وعام لحالة النظام:</p>
+                <div style="display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap;">
+                    <div class="stat-box" style="background: #cce5ff;">
+                        <h3>إجمالي الطلبات</h3>
+                        <h2 id="stat-total">0</h2>
+                    </div>
+                    <div class="stat-box" style="background: #d4edda;">
+                        <h3>المقبولين أكاديمياً</h3>
+                        <h2 id="stat-approved">0</h2>
+                    </div>
+                    <div class="stat-box" style="background: #fff3cd;">
+                        <h3>المدفوعات المعتمدة</h3>
+                        <h2 id="stat-paid">0</h2>
                     </div>
                 </div>
             </div>
-        </section>
 
-    </main>
+        </div>
+    </div>
 
-    <footer class="bg-gray-800 text-gray-400 text-center py-4 text-xs">
-        &copy; 2026 مريم الحاج - نظام تسجيل الطلاب.
-    </footer>
-
-    <!-- JavaScript للتحكم في عرض الأدوار والصلاحيات حركياً -->
     <script>
-        function switchRole(roleName) {
-            // إخفاء جميع الأقسام أولاً
-            document.querySelectorAll('.role-section').forEach(section => {
-                section.classList.add('hidden');
-            });
-            // إظهار القسم المحدد بناءً على زر الضغط الحالي
+        const users = {
+            "admin": { password: "123", role: "مدير", name: "أ.د. محمد المدير العام" },
+            "registrar": { password: "123", role: "مسجل", name: "إدارة القبول والتسجيل" },
+            "finance": { password: "123", role: "مالية", name: "القسم المالي الرئيسي" },
+            "student": { password: "123", role: "طالب", name: "حساب الطالب التجريبي" }
+        };
+
+        let studentDatabase = [
+            { id: "1", name: "أحمد علي محمد", major: "هندسة برمجيات", academicStatus: "قيد المراجعة", financialStatus: "غير مدفوع" },
+            { id: "2", name: "سارة عمر حسن", major: "إدارة أعمال", academicStatus: "مقبول", financialStatus: "تم الدفع" },
+            { id: "3", name: "خالد وليد عبدالله", major: "نظم معلومات", academicStatus: "مرفوض", financialStatus: "غير مدفوع" }
+        ];
+
+        function handleLogin() {
+            const userInp = document.getElementById("username").value.trim();
+            const passInp = document.getElementById("password").value;
+            const errorDiv = document.getElementById("login-error");
+
+            errorDiv.style.display = "none";
+
+            if (users[userInp] && users[userInp].password === passInp) {
+                document.getElementById("login-view").style.display = "none";
+                document.getElementById("dashboard-view").style.display = "block";
+                document.getElementById("welcome-text").innerText = `مرحباً بك: ${users[userInp].name} (${users[userInp].role})`;
+                
+                renderDashboard(users[userInp].role);
+            } else {
+                errorDiv.style.display = "block";
+            }
+        }
+
+        function renderDashboard(role) {
+            document.querySelectorAll(".role-section").forEach(sec => sec.style.display = "none");
+
+            if (role === "طالب") {
+                document.getElementById("student-section").style.display = "block";
+                document.getElementById("app-name").value = studentDatabase[0].name;
+                document.getElementById("app-major").value = studentDatabase[0].major;
+                updateStudentLabels();
+            } 
+            else if (role === "مسجل") {
+                document.getElementById("registrar-section").style.display = "block";
+                buildRegistrarTable();
+            } 
+            else if (role === "مالية") {
+                document.getElementById("finance-section").style.display = "block";
+                buildFinanceTable();
+            } 
+            else if (role === "مدير") {
+                document.getElementById("admin-section").style.display = "block";
+                calculateAdminStats();
+            }
+        }
+
+        function studentSubmit() {
+            studentDatabase[0].name = document.getElementById("app-name").value;
+            studentDatabase[0].major = document.getElementById("app-major").value;
+            alert("تم حفظ وتحديث طلبك بنجاح محلياً!");
+        }
+        
+        function updateStudentLabels() {
+            document.getElementById("lbl-academic").innerText = studentDatabase[0].academicStatus;
+            document.getElementById("lbl-financial").innerText = studentDatabase[0].financialStatus;
+        }
+
+        function buildRegistrarTable() {
+            const tbody = document.getElementById("registrar-table");
